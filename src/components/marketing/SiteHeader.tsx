@@ -10,7 +10,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2" aria-label="TradingWave AI home">
+        <Link href="/" className="flex items-center gap-2">
           <LogoMark size={24} />
           <Wordmark />
         </Link>

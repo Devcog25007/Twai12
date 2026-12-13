@@ -83,12 +83,12 @@ export function TheWave({ className, compact = false, headingLevel = 2, title = 
 
       <ol className="mt-3 grid grid-cols-1 border-t border-line sm:grid-cols-5 sm:border-t-0">
         {stages.map((s, i) => (
-          <li key={s.id} className="border-b border-line py-2.5 sm:border-b-0 sm:border-l sm:px-3 sm:py-0 sm:first:border-l-0 sm:first:pl-0">
+          <li key={s.id} className="min-w-0 border-b border-line py-2.5 sm:border-b-0 sm:border-l sm:px-3 sm:py-0 sm:first:border-l-0 sm:first:pl-0">
             <Link href={s.href} className="group block">
-              <span className="flex items-baseline gap-2">
+              <span className="flex flex-wrap items-baseline gap-x-2">
                 <span className="num text-[11px] text-fg-muted">0{i + 1}</span>
                 <span className="text-[13.5px] font-medium text-fg group-hover:underline">{s.label}</span>
-                <span className={cn("ml-auto font-mono text-[10.5px] uppercase tracking-[0.08em] sm:ml-0", KIND_TEXT[s.kind])}>
+                <span className={cn("ml-auto font-mono text-[10.5px] uppercase tracking-[0.08em] sm:ml-0 sm:basis-full lg:basis-auto", KIND_TEXT[s.kind])}>
                   {s.status}
                 </span>
               </span>

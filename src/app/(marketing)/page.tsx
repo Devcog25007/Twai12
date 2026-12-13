@@ -50,8 +50,18 @@ export default function Home() {
       </Section>
 
       <Section id="markets" eyebrow="Markets" title="What it reads." intro="Only the markets the code supports today.">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[34rem] border-collapse text-left text-[14px]">
+        <ul className="ruled border-y border-line sm:hidden">
+          {MARKETS.map((m) => (
+            <li key={m.market} className="py-3 text-[14px]">
+              <p className="font-medium text-fg">{m.market}</p>
+              <p className="text-[13px] text-fg-muted">{m.venues}</p>
+              <p className="mt-1 text-fg-secondary">{m.source}</p>
+              <p className="text-fg-secondary">{m.note}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden sm:block">
+          <table className="w-full border-collapse text-left text-[14px]">
             <caption className="sr-only">Supported markets and data sources</caption>
             <thead>
               <tr className="border-b border-line-strong">
