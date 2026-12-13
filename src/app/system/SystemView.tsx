@@ -87,7 +87,7 @@ export function SystemView() {
                 <div><dt className="eyebrow">Reconnects</dt><dd className="num mt-0.5">{c.reconnects}</dd></div>
               </dl>
               <p className="num break-all text-[11px] text-fg-muted">Endpoint: {c.endpoint ?? "—"}</p>
-              {c.lastError ? <p className="text-[12px] text-warn" role="status">Last issue: {c.lastError}</p> : null}
+              {c.lastError ? <p className="text-[12px] text-caution" role="status">Last issue: {c.lastError}</p> : null}
               <p className="text-[12px] text-fg-secondary">{c.note}</p>
               <div>
                 <Button size="sm" icon="refresh" disabled={!canReconnect} loading={busy === c.id} onClick={() => reconnect(c)}>

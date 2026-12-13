@@ -11,7 +11,7 @@ const ORDER: AgentState[] = ["connected", "processing", "idle", "degraded", "err
 
 function CoreEmblem({ state }: { state: AgentState }) {
   const tone =
-    state === "connected" ? "text-brand-aqua" : state === "error" ? "text-bear" : state === "degraded" ? "text-warn" : "text-brand-violet";
+    state === "connected" ? "text-accent" : state === "error" ? "text-loss" : state === "degraded" ? "text-caution" : "text-fg-muted";
   return (
     <div className="relative h-28 w-28 shrink-0 sm:h-32 sm:w-32" aria-hidden>
       <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full">
@@ -59,7 +59,6 @@ export function AICore() {
 
   return (
     <section aria-labelledby="core-title" className="panel relative overflow-hidden">
-      <div className="hairline-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden />
       <div className="relative flex flex-col gap-5 p-4 sm:flex-row sm:items-center sm:p-6">
         <CoreEmblem state={data?.core.state ?? "processing"} />
         <div className="min-w-0 flex-1">
@@ -87,8 +86,8 @@ export function AICore() {
       <div className="relative border-t border-line bg-surface-2/60 px-4 py-3 sm:px-6">
         <p className="eyebrow mb-2">Unified Trading Engine</p>
         <ol className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-          <EngineMode n={1} name="Research" detail="Backtests & quant tools on real candles" href="/research" badge={<Badge tone="aqua">Available</Badge>} />
-          <EngineMode n={2} name="Paper Trading" detail="Simulated fills at live Binance prices" href="/paper" badge={<Badge tone="aqua">Available</Badge>} />
+          <EngineMode n={1} name="Research" detail="Backtests & quant tools on real candles" href="/research" badge={<Badge tone="neutral">Available</Badge>} />
+          <EngineMode n={2} name="Paper Trading" detail="Simulated fills at live Binance prices" href="/paper" badge={<Badge tone="neutral">Available</Badge>} />
           <EngineMode n={3} name="Live Execution" detail={`Your broker account (${kite?.provider ? PROVIDER_LABEL[kite.provider] : "Angel One or Kite"})`} href="/settings" badge={<Badge tone={live.tone}>{live.label}</Badge>} />
         </ol>
       </div>

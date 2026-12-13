@@ -22,7 +22,7 @@ function Histogram({ data }: { data: { from: number; to: number; count: number }
     <div>
       <div className="flex h-40 items-end gap-[2px]" role="img" aria-label={`Histogram of ${data.reduce((a, d) => a + d.count, 0)} log returns in ${data.length} bins`}>
         {data.map((d, i) => (
-          <div key={i} className={cn("flex-1 rounded-t-[2px]", d.to <= 0 ? "bg-bear/70" : d.from >= 0 ? "bg-bull/70" : "bg-neutral/70")} style={{ height: `${(d.count / max) * 100}%` }} title={`${formatPercent(d.from)} … ${formatPercent(d.to)}: ${d.count}`} />
+          <div key={i} className={cn("flex-1 rounded-t-[2px]", d.to <= 0 ? "bg-loss/70" : d.from >= 0 ? "bg-gain/70" : "bg-neutral/70")} style={{ height: `${(d.count / max) * 100}%` }} title={`${formatPercent(d.from)} … ${formatPercent(d.to)}: ${d.count}`} />
         ))}
       </div>
       <div className="num mt-1 flex justify-between text-[11px] text-fg-muted">
@@ -142,7 +142,7 @@ export function ResearchView() {
       ) : (
         <>
           <div className="flex flex-wrap items-center gap-2 text-[12px] text-fg-muted">
-            <Badge tone="aqua">Real data</Badge>
+            <Badge tone="neutral">Real data</Badge>
             <span className="num">{candles.length} bars · {formatDateTime(candles[0]!.time * 1000, tz)} → {formatDateTime(candles[candles.length - 1]!.time * 1000, tz)} · fetched {fetchedAt ? formatDateTime(fetchedAt, tz, true) : "—"}</span>
           </div>
           <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
@@ -200,7 +200,7 @@ export function ResearchView() {
                     <th scope="row" className="p-2 text-left font-medium text-fg-muted">{s.replace("USDT", "")}</th>
                     {corr.m[i]!.map((v, j) => (
                       <td key={j} className="p-1 text-right">
-                        <span className="block rounded-xs px-2 py-1 text-fg" style={{ background: `rgb(var(--brand-violet) / ${Math.max(0, v) * 0.45})` }}>{Number.isFinite(v) ? v.toFixed(2) : "—"}</span>
+                        <span className="block rounded-xs px-2 py-1 text-fg" style={{ background: `rgb(var(--info) / ${Math.max(0, v) * 0.45})` }}>{Number.isFinite(v) ? v.toFixed(2) : "—"}</span>
                       </td>
                     ))}
                   </tr>

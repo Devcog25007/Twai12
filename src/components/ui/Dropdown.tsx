@@ -126,7 +126,7 @@ export function DropdownMenu({
             >
               {it.icon ? <Icon name={it.icon} size={15} /> : null}
               <span className="flex-1">{it.label}</span>
-              {it.selected ? <Icon name="check" size={14} className="text-brand-aqua-text" /> : null}
+              {it.selected ? <Icon name="check" size={14} className="text-accent-text" /> : null}
             </button>
           ))}
         </div>

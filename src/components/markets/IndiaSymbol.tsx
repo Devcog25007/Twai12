@@ -39,7 +39,7 @@ function Inner({ venue, symbol }: { venue: "nse" | "bse" | "mcx"; symbol: string
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex items-center gap-2">
-          <Badge tone="lime">{PROVIDER_LABEL[provider]}</Badge>
+          <Badge tone="neutral">{PROVIDER_LABEL[provider]}</Badge>
           {tick ? <Badge tone="neutral">Tick {tick}</Badge> : null}
         </div>
         <div className="flex flex-col items-end">
@@ -100,9 +100,9 @@ function Inner({ venue, symbol }: { venue: "nse" | "bse" | "mcx"; symbol: string
               <tbody>
                 {q.depth.buy.map((b, i) => (
                   <tr key={i}>
-                    <td className="num px-3 py-1 text-bull">{formatINR(b.price)}</td>
+                    <td className="num px-3 py-1 text-gain">{formatINR(b.price)}</td>
                     <td className="num px-3 py-1 text-right">{b.quantity}</td>
-                    <td className="num px-3 py-1 text-bear">{formatINR(q.depth!.sell[i]?.price)}</td>
+                    <td className="num px-3 py-1 text-loss">{formatINR(q.depth!.sell[i]?.price)}</td>
                     <td className="num px-3 py-1 text-right">{q.depth!.sell[i]?.quantity ?? "—"}</td>
                   </tr>
                 ))}

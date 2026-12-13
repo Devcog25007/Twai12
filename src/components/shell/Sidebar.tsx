@@ -38,9 +38,9 @@ export function Sidebar() {
                       )}
                     >
                       {active ? (
-                        <span className="absolute left-0 top-2 h-6 w-[3px] rounded-r bg-brand-aqua shadow-glow-aqua" aria-hidden />
+                        <span className="absolute left-0 top-2 h-6 w-[3px] rounded-r bg-accent" aria-hidden />
                       ) : null}
-                      <Icon name={n.icon} size={18} className={active ? "text-brand-aqua-text" : undefined} />
+                      <Icon name={n.icon} size={18} className={active ? "text-accent-text" : undefined} />
                       <span className="md:sr-only lg:not-sr-only">{n.label}</span>
                     </Link>
                   </li>

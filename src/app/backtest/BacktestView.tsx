@@ -36,7 +36,7 @@ function Metric({ label, value, tone, hint }: { label: string; value: string; to
   return (
     <div className="panel px-3 py-2.5">
       <dt className="eyebrow">{label}</dt>
-      <dd className={cn("num mt-1 text-lg font-semibold", tone === "bull" && "text-bull", tone === "bear" && "text-bear")}>{value}</dd>
+      <dd className={cn("num mt-1 text-lg font-semibold", tone === "bull" && "text-gain", tone === "bear" && "text-loss")}>{value}</dd>
       {hint ? <dd className="text-[11px] text-fg-muted">{hint}</dd> : null}
     </div>
   );
@@ -120,8 +120,8 @@ export function BacktestView() {
     { key: "pin", header: "In", align: "right", hideBelow: "sm", cell: (t) => <span className="num">{formatPrice(t.entryPrice, d)}</span> },
     { key: "pout", header: "Out", align: "right", hideBelow: "sm", cell: (t) => <span className="num">{formatPrice(t.exitPrice, d)}</span> },
     { key: "why", header: "Exit", hideBelow: "lg", cell: (t) => <Badge tone={t.exitReason === "stop" ? "bear" : t.exitReason === "target" ? "bull" : "neutral"}>{t.exitReason}</Badge> },
-    { key: "ret", header: "Return", align: "right", sortValue: (t) => t.returnPct, cell: (t) => <span className={cn("num", t.pnl >= 0 ? "text-bull" : "text-bear")}>{formatPercent(t.returnPct)}</span> },
-    { key: "pnl", header: "P&L", align: "right", sortValue: (t) => t.pnl, cell: (t) => <span className={cn("num", t.pnl >= 0 ? "text-bull" : "text-bear")}>{t.pnl >= 0 ? "+" : "−"}{formatPrice(Math.abs(t.pnl), 2)}</span> },
+    { key: "ret", header: "Return", align: "right", sortValue: (t) => t.returnPct, cell: (t) => <span className={cn("num", t.pnl >= 0 ? "text-gain" : "text-loss")}>{formatPercent(t.returnPct)}</span> },
+    { key: "pnl", header: "P&L", align: "right", sortValue: (t) => t.pnl, cell: (t) => <span className={cn("num", t.pnl >= 0 ? "text-gain" : "text-loss")}>{t.pnl >= 0 ? "+" : "−"}{formatPrice(Math.abs(t.pnl), 2)}</span> },
   ];
 
   const askGemini = async () => {
@@ -176,7 +176,7 @@ export function BacktestView() {
       {run && m && job.state !== "running" ? (
         <>
           <div className="flex flex-wrap items-center gap-2 text-[12px] text-fg-muted">
-            <Badge tone="aqua">Real data</Badge>
+            <Badge tone="neutral">Real data</Badge>
             <span className="num">
               {run.strategy.symbol} {intervalLabel(run.strategy.interval)} · {run.result.bars} bars · {formatDateTime(run.result.firstTime * 1000, tz)} → {formatDateTime(run.result.lastTime * 1000, tz)} · {run.source} fetched {formatDateTime(run.fetchedAt, tz, true)} · computed in {formatDuration(run.ms)}
             </span>

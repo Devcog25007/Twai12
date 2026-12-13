@@ -6,11 +6,11 @@ type Variant = "primary" | "secondary" | "ghost" | "danger" | "outline";
 type Size = "sm" | "md" | "lg";
 
 const VARIANT: Record<Variant, string> = {
-  primary: "bg-brand-primary text-fg-on-brand hover:bg-brand-primary-hover shadow-glow-violet",
+  primary: "bg-accent text-fg-on-accent hover:bg-accent-hover",
   secondary: "bg-surface-3 text-fg hover:bg-surface-3/70 border border-line-strong",
   outline: "border border-line-strong text-fg hover:bg-surface-2",
   ghost: "text-fg-secondary hover:text-fg hover:bg-surface-2",
-  danger: "border border-bear/60 bg-bear/10 text-bear hover:bg-bear/20",
+  danger: "border border-loss/60 text-loss hover:bg-loss/10",
 };
 const SIZE: Record<Size, string> = {
   sm: "h-8 px-3 text-[13px] gap-1.5",

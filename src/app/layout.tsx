@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { ToastProvider } from "@/components/ui/Toast";
 import { DataRuntime } from "@/components/shell/DataRuntime";
@@ -9,9 +9,9 @@ import { Sidebar } from "@/components/shell/Sidebar";
 import { Topbar } from "@/components/shell/Topbar";
 import "./globals.css";
 
-const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap", weight: ["500", "600", "700"] });
-const ui = Inter({ subsets: ["latin"], variable: "--font-ui", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap", weight: ["400", "500", "600"] });
+const serif = Newsreader({ subsets: ["latin"], variable: "--font-serif", display: "swap", style: ["normal", "italic"], weight: ["400", "500"] });
+const ui = Geist({ subsets: ["latin"], variable: "--font-ui", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "TradingWave AI — Command Centre", template: "%s · TradingWave AI" },
@@ -24,14 +24,14 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#06070E" },
-    { media: "(prefers-color-scheme: light)", color: "#F4F5FA" },
+    { media: "(prefers-color-scheme: dark)", color: "#0C0E11" },
+    { media: "(prefers-color-scheme: light)", color: "#F5F3EE" },
   ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${display.variable} ${ui.variable} ${mono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${serif.variable} ${ui.variable} ${mono.variable}`}>
       <body>
         <a href="#main" className="skip-link">
           Skip to main content
@@ -40,7 +40,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ToastProvider>
             <DataRuntime />
             <div id="app-root" className="relative flex min-h-dvh">
-              <div className="aurora pointer-events-none fixed inset-0 -z-10" aria-hidden />
               <Sidebar />
               <div className="flex min-w-0 flex-1 flex-col">
                 <Topbar />

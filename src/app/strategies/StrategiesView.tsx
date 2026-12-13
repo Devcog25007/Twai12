@@ -113,7 +113,7 @@ export function StrategiesView() {
                       <p className="truncate text-sm font-semibold">{s.name}</p>
                       <p className="num text-[11px] text-fg-muted">{venueTag(s)} · {intervalLabel(s.interval)} · updated {formatDateTime(s.updatedAt, tz)}</p>
                     </div>
-                    <Badge tone="brand">{s.entry.length}/{s.exit.length}</Badge>
+                    <Badge tone="neutral">{s.entry.length}/{s.exit.length}</Badge>
                   </div>
                   <p className="line-clamp-2 text-[12px] text-fg-secondary">Entry: {s.entry.map(conditionLabel).join(" AND ")}</p>
                   <div className="flex flex-wrap gap-2">
@@ -168,7 +168,7 @@ export function StrategiesView() {
                 <Input label="Slippage (bps)" mono type="number" min={0} max={100} value={draft.slippageBps} onChange={(e) => set({ slippageBps: Math.max(0, Number(e.target.value)) })} />
               </div>
               {errors.length ? (
-                <ul className="rounded-md border border-bear/40 bg-bear/10 p-3 text-[13px] text-bear" role="alert">
+                <ul className="rounded-md border border-loss/40 bg-loss/10 p-3 text-[13px] text-loss" role="alert">
                   {errors.map((e) => <li key={e}>{e}</li>)}
                 </ul>
               ) : null}

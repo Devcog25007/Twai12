@@ -71,7 +71,7 @@ export function SettingsView() {
               {(["dark", "light"] as const).map((t) => {
                 const on = mounted && resolvedTheme === t;
                 return (
-                  <button key={t} type="button" role="radio" aria-checked={on} onClick={() => setTheme(t)} className={cn("h-10 rounded-md border text-sm font-medium capitalize", on ? "border-brand-aqua bg-surface-3 text-fg" : "border-line text-fg-secondary hover:bg-surface-2")}>
+                  <button key={t} type="button" role="radio" aria-checked={on} onClick={() => setTheme(t)} className={cn("h-10 rounded-md border text-sm font-medium capitalize", on ? "border-accent bg-surface-3 text-fg" : "border-line text-fg-secondary hover:bg-surface-2")}>
                     {t}
                   </button>
                 );
@@ -115,7 +115,7 @@ export function SettingsView() {
             </div>
             {ang?.configured && !ang.connected ? <AngelLogin id="angel-login" /> : null}
             <ol className="list-decimal space-y-1.5 pl-5 text-[13px] text-fg-secondary">
-              <li>Create a free SmartAPI app at <a className="text-brand-aqua-text underline" href="https://smartapi.angelbroking.com/" target="_blank" rel="noreferrer">smartapi.angelbroking.com</a> and enable TOTP for your Angel One account.</li>
+              <li>Create a free SmartAPI app at <a className="text-accent-text underline" href="https://smartapi.angelbroking.com/" target="_blank" rel="noreferrer">smartapi.angelbroking.com</a> and enable TOTP for your Angel One account.</li>
               <li>Add <code className="num">ANGEL_API_KEY</code> and <code className="num">SESSION_SECRET</code> to the server environment and redeploy.</li>
               <li>Sign in here once per day with your client ID, MPIN and TOTP — sessions end at midnight IST. Your MPIN and TOTP are never stored.</li>
             </ol>
@@ -135,7 +135,7 @@ export function SettingsView() {
                 )}
               </div>
               {kite?.configured ? (
-                <p className="mt-1 text-[12px] text-fg-muted">Live orders: {kite.liveOrdersEnabled ? <strong className="text-warn">enabled on server</strong> : "disabled (KITE_ENABLE_LIVE_ORDERS ≠ true)"}</p>
+                <p className="mt-1 text-[12px] text-fg-muted">Live orders: {kite.liveOrdersEnabled ? <strong className="text-caution">enabled on server</strong> : "disabled (KITE_ENABLE_LIVE_ORDERS ≠ true)"}</p>
               ) : null}
             </div>
             <div className="flex flex-wrap gap-2">
@@ -147,12 +147,12 @@ export function SettingsView() {
             </div>
           </div>
           <ol className="list-decimal space-y-1.5 pl-5 text-[13px] text-fg-secondary">
-            <li>Create a Kite Connect app at <a className="text-brand-aqua-text underline" href="https://developers.kite.trade/" target="_blank" rel="noreferrer">developers.kite.trade</a> (paid by Zerodha; requires your own Zerodha account).</li>
+            <li>Create a Kite Connect app at <a className="text-accent-text underline" href="https://developers.kite.trade/" target="_blank" rel="noreferrer">developers.kite.trade</a> (paid by Zerodha; requires your own Zerodha account).</li>
             <li>Set its redirect URL to <code className="num rounded-xs bg-surface-3 px-1 text-fg">{origin || "<your-origin>"}/api/broker/kite/callback</code>.</li>
             <li>Add <code className="num">KITE_API_KEY</code> and <code className="num">KITE_API_SECRET</code> to the server environment and restart.</li>
             <li>Log in here once per trading day — Kite tokens expire at 06:00 IST.</li>
           </ol>
-          <p className="rounded-md border border-warn/40 bg-warn/10 p-3 text-[12px] text-fg-secondary">
+          <p className="rounded-md border border-caution/40 bg-caution/10 p-3 text-[12px] text-fg-secondary">
             Live algorithmic orders in India are subject to SEBI&apos;s retail algo framework and your broker&apos;s approval. TradingWave never places a live order unless the server explicitly enables it.
           </p>
         </div>

@@ -20,7 +20,7 @@ export function WatchlistPanel() {
       eyebrow="Crypto · Binance spot (live)"
       padded={false}
       actions={<AsOf ts={lastTs} />}
-      footer={<Link href="/markets?tab=crypto" className="text-brand-aqua-text hover:underline">Edit in Markets →</Link>}
+      footer={<Link href="/markets?tab=crypto" className="text-accent-text hover:underline">Edit in Markets →</Link>}
     >
       {!mounted ? (
         <div className="p-4"><Skeleton className="h-40 w-full" /></div>

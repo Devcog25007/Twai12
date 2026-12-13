@@ -73,7 +73,7 @@ export function Topbar() {
       <Link href="/" className="flex items-center md:hidden" aria-label="TradingWave AI — Command Centre">
         <LogoMark size={26} />
       </Link>
-      <p className="min-w-0 truncate font-display text-[15px] font-semibold text-fg">{current?.label ?? "TradingWave AI"}</p>
+      <p className="min-w-0 truncate font-sans text-[15px] font-semibold text-fg">{current?.label ?? "TradingWave AI"}</p>
       <div className="ml-auto flex items-center gap-2">
         <FeedPill />
         <Clock />

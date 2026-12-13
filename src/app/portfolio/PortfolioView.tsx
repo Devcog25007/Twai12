@@ -31,7 +31,7 @@ function Allocation() {
               <span className="num text-fg-secondary">{formatPrice(r.value, 2)} · {formatPercent(pct, 1, false)}</span>
             </div>
             <div className="h-2 rounded-pill bg-surface-3" role="presentation">
-              <div className={cn("h-2 rounded-pill", r.label.startsWith("Cash") ? "bg-neutral" : "bg-brand-aqua")} style={{ width: `${Math.max(pct * 100, 0.5)}%` }} />
+              <div className={cn("h-2 rounded-pill", r.label.startsWith("Cash") ? "bg-neutral" : "bg-fg-muted")} style={{ width: `${Math.max(pct * 100, 0.5)}%` }} />
             </div>
           </li>
         );
@@ -50,7 +50,7 @@ function DailyPnl() {
       {rows.map(([d, v]) => (
         <li key={d} className="flex justify-between px-4 py-2 text-[13px]">
           <span className="num text-fg-secondary">{d} <span className="text-fg-muted">IST</span></span>
-          <span className={cn("num", v > 0 ? "text-bull" : v < 0 ? "text-bear" : "")}>{formatSigned(v)}</span>
+          <span className={cn("num", v > 0 ? "text-gain" : v < 0 ? "text-loss" : "")}>{formatSigned(v)}</span>
         </li>
       ))}
     </ul>
@@ -80,7 +80,7 @@ function BrokerHoldings() {
     { key: "q", header: "Qty", align: "right", cell: (h) => <span className="num">{h.quantity}</span> },
     { key: "a", header: "Avg ₹", align: "right", hideBelow: "sm", cell: (h) => <span className="num">{formatINR(h.averagePrice)}</span> },
     { key: "l", header: "LTP ₹", align: "right", cell: (h) => <span className="num">{formatINR(h.lastPrice)}</span> },
-    { key: "p", header: "P&L ₹", align: "right", sortValue: (h) => h.pnl, cell: (h) => <span className={cn("num", h.pnl >= 0 ? "text-bull" : "text-bear")}>{formatSigned(h.pnl)}</span> },
+    { key: "p", header: "P&L ₹", align: "right", sortValue: (h) => h.pnl, cell: (h) => <span className={cn("num", h.pnl >= 0 ? "text-gain" : "text-loss")}>{formatSigned(h.pnl)}</span> },
   ];
   if (state.kind === "loading") return <StateView state="loading" rows={4} />;
   if (state.kind === "error") return <StateView state="error" description={state.message} />;

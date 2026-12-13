@@ -56,7 +56,7 @@ export function AngelLogin({ compact = false, id }: { compact?: boolean; id?: st
         {busy ? "Signing in…" : "Sign in to Angel One"}
       </Button>
       {error ? (
-        <p role="alert" className="text-[12px] text-bear sm:col-span-4">
+        <p role="alert" className="text-[12px] text-loss sm:col-span-4">
           {error}
         </p>
       ) : null}

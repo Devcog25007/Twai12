@@ -10,7 +10,7 @@ import { usePaper } from "@/lib/store/paper";
 
 function Gauge({ label, used, limit, unit = "USDT" }: { label: string; used: number; limit: number; unit?: string }) {
   const pct = limit > 0 ? Math.min(used / limit, 1.5) : 0;
-  const tone = pct >= 1 ? "bg-bear" : pct >= 0.8 ? "bg-warn" : "bg-bull";
+  const tone = pct >= 1 ? "bg-loss" : pct >= 0.8 ? "bg-caution" : "bg-gain";
   return (
     <div>
       <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2 text-[13px]">
@@ -54,7 +54,7 @@ export function RiskView() {
         <h1 className="text-2xl font-semibold">Risk</h1>
         <p className="text-sm text-fg-secondary">Pre-trade limits and surveillance for the paper book. Live broker orders are governed by your broker&apos;s RMS and SEBI rules.</p>
       </div>
-      <section aria-labelledby="kill-title" className={cn("panel flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between", state.killSwitch && "border-bear/60 shadow-[0_0_0_1px_rgb(var(--bearish)/0.4)]")}>
+      <section aria-labelledby="kill-title" className={cn("panel flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between", state.killSwitch && "border-loss/60 shadow-[0_0_0_1px_rgb(var(--loss)/0.4)]")}>
         <div>
           <h2 id="kill-title" className="flex items-center gap-2 text-lg font-semibold">
             Kill switch {state.killSwitch ? <Badge tone="bear">Engaged</Badge> : <Badge tone="bull">Armed · trading allowed</Badge>}

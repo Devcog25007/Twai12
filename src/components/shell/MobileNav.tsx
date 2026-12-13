@@ -62,7 +62,7 @@ export function MobileNav() {
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "flex h-full flex-col items-center justify-center gap-1 text-[11px] font-medium",
-                    active ? "text-brand-aqua-text" : "text-fg-secondary",
+                    active ? "text-accent-text" : "text-fg-secondary",
                   )}
                 >
                   <Icon name={n.icon} size={20} />
@@ -80,7 +80,7 @@ export function MobileNav() {
               onClick={() => setOpen(true)}
               className={cn(
                 "flex h-full w-full flex-col items-center justify-center gap-1 text-[11px] font-medium",
-                moreActive ? "text-brand-aqua-text" : "text-fg-secondary",
+                moreActive ? "text-accent-text" : "text-fg-secondary",
               )}
             >
               <Icon name="menu" size={20} />
@@ -117,10 +117,10 @@ export function MobileNav() {
                       aria-current={active ? "page" : undefined}
                       className={cn(
                         "flex h-12 items-center gap-2.5 rounded-md border px-3 text-sm font-medium",
-                        active ? "border-brand-aqua/50 bg-surface-3 text-fg" : "border-line text-fg-secondary",
+                        active ? "border-accent/60 bg-surface-3 text-fg" : "border-line text-fg-secondary",
                       )}
                     >
-                      <Icon name={n.icon} size={18} className={active ? "text-brand-aqua-text" : undefined} />
+                      <Icon name={n.icon} size={18} className={active ? "text-accent-text" : undefined} />
                       {n.label}
                     </Link>
                   </li>
