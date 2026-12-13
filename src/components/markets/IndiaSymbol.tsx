@@ -5,6 +5,7 @@ import { PriceChart } from "@/components/charts/PriceChart";
 import { Badge, Panel, PriceCell, StateView, ChangeCell, Tabs } from "@/components/ui";
 import { AsOf } from "@/components/common/AsOf";
 import { BrokerGate } from "@/components/common/BrokerGate";
+import { LiveOrderTicket } from "@/components/live/LiveOrderTicket";
 import { INDIA_INTERVALS, INTERVALS, intervalLabel, isIntraday, type Candle, type Interval } from "@/lib/market/types";
 import { fetchIndiaCandles } from "@/lib/data/india-history";
 import { formatCompact, formatINR } from "@/lib/format";
@@ -129,13 +130,16 @@ export function IndiaSymbol({ venue, symbol }: { venue: "nse" | "bse" | "mcx"; s
           {symbol} <span className="text-fg-muted">· {venue.toUpperCase()}</span>
         </h1>
       </div>
-      <Panel padded={false}>
-        <BrokerGate what={`${venue.toUpperCase()} data for ${symbol}`}>
-          <div className="p-4">
-            <Inner venue={venue} symbol={symbol} />
-          </div>
-        </BrokerGate>
-      </Panel>
+      <div className={venue === "mcx" ? "" : "grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_360px]"}>
+        <Panel padded={false}>
+          <BrokerGate what={`${venue.toUpperCase()} data for ${symbol}`}>
+            <div className="p-4">
+              <Inner venue={venue} symbol={symbol} />
+            </div>
+          </BrokerGate>
+        </Panel>
+        {venue === "mcx" ? null : <LiveOrderTicket exchange={venue === "bse" ? "BSE" : "NSE"} symbol={symbol.toUpperCase()} />}
+      </div>
     </div>
   );
 }
