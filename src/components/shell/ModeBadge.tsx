@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/components/ui/cn";
 import { PROVIDER_LABEL, useBroker } from "@/lib/store/broker";
-import { resolveMode, type Mode } from "@/lib/mode";
+import { liveBroker, resolveMode, type Mode } from "@/lib/mode";
 import { usePaper } from "@/lib/store/paper";
 
 const STYLE: Record<Mode, string> = {
@@ -23,13 +23,12 @@ export function ModeBadge() {
   const pathname = usePathname();
   const status = useBroker((s) => s.status);
   const exposure = usePaper((s) => s.state.orders.some((o) => o.status === "open") || Object.values(s.state.positions).some((p) => p.qty > 0));
-  const india = status?.india;
-  const liveEnabled = Boolean(india?.provider && india.connected && india.liveOrdersEnabled);
-  const mode = resolveMode({ liveEnabled, pathname, paperExposure: exposure });
-  const label = mode === "live" ? `LIVE · ${india?.provider ? PROVIDER_LABEL[india.provider] : "Broker"}` : mode.toUpperCase();
+  const broker = liveBroker(status);
+  const mode = resolveMode({ liveEnabled: broker !== null, pathname, paperExposure: exposure });
+  const label = mode === "live" && broker ? `LIVE · ${PROVIDER_LABEL[broker]}` : mode.toUpperCase();
   return (
     <Link
-      href={mode === "live" ? "/app/settings#broker" : mode === "paper" ? "/app/paper" : "/app/research"}
+      href={mode === "live" ? (broker === "angel" ? "/app/live" : "/app/settings#broker") : mode === "paper" ? "/app/paper" : "/app/research"}
       title={DESCRIPTION[mode]}
       aria-label={`${label}. ${DESCRIPTION[mode]}`}
       data-mode={mode}
