@@ -20,13 +20,14 @@ Monitors (`src/lib/agents.ts`) derive their status from real subsystem health. M
 | `/app/strategies` | Rule-based strategy builder with templates | Strategy monitor | Local store |
 | `/app/backtest` | Historical simulation engine with metrics | Backtest monitor | Binance klines / Kite historical |
 | `/app/paper` | Paper trading: order ticket, blotter, account | Execution monitor | Local paper engine on live prices |
+| `/app/live` | Live trading (NSE/BSE via Angel One): ticket with two-step confirmation, order book, positions, kill-switch status | — | Angel One SmartAPI orders, Postgres audit log |
 | `/app/portfolio` | Paper book + broker holdings | Portfolio monitor | Paper store, Angel One / Kite holdings |
-| `/app/risk` | Exposure, concentration, drawdown surveillance | Risk monitor | Paper book + live prices |
+| `/app/risk` | Live kill switch, live limits and audit log; paper exposure, limits and rejections | Risk monitor | Postgres + paper book + live prices |
 | `/app/research` | Indicator studies and quantitative research | Research monitor | Binance klines |
 | `/app/system` | Feed health, latency, reconnects, recovery | System monitor | Health store |
 | `/app/settings` | Theme, broker connection, preferences | — | `/api/status` |
 
-Server APIs (`src/app/api`): `broker/angel/{login,logout,quote,historical,instruments,portfolio}`, `broker/kite/{login,callback,logout,quote,historical,instruments,portfolio,orders,ticker-auth}`, `explain` (optional Gemini plain-language backtest explanation), `status` (booleans only, never key material).
+Server APIs (`src/app/api`): `broker/angel/{login,logout,quote,historical,instruments,portfolio,positions,orders,orders/preview}`, `live/{state,kill-switch,audit}`, `broker/kite/{login,callback,logout,quote,historical,instruments,portfolio,orders,ticker-auth}`, `explain` (optional Gemini plain-language backtest explanation), `status` (booleans only, never key material).
 
 ## Getting started
 
@@ -54,6 +55,7 @@ A connected broker takes priority; with both connected, Angel One feeds the Indi
 | `pnpm lint` | ESLint (next/core-web-vitals) |
 | `pnpm test` | Vitest unit tests (indicators, backtest, paper engine, sessions, Kite, agents, formatting, WCAG contrast of every token pair) |
 | `pnpm test:e2e` | Playwright: every route × dark/light × mobile/tablet/laptop/desktop-XL, axe WCAG 2.2 AA scan, overflow check, screenshots |
+| `pnpm db:migrate` | Applies `db/migrations/*.sql` to `DATABASE_URL` (live audit log + kill switch) |
 | `pnpm check:feeds` | Pings the real public feeds and reports HTTP status and latency |
 
 CI (`.github/workflows/ci.yml`) runs typecheck, lint, unit tests, build and the e2e suite on every push and PR, and uploads the Playwright report with screenshots of both themes. `deploy.yml` deploys `main` to Vercel (region `bom1`, Mumbai) once the repo has `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` secrets.
@@ -79,12 +81,30 @@ CI (`.github/workflows/ci.yml`) runs typecheck, lint, unit tests, build and the 
 ## Limitations
 
 - `api.binance.com` returns HTTP 451 from some regions (including US-hosted servers); the app falls back to `data-api.binance.vision` automatically.
-- Live India data needs your own Angel One SmartAPI app (free) or Kite Connect subscription, plus a daily sign-in. Live order placement is implemented for Kite only and is off by default; Angel One is data, candles and holdings.
+- Live India data needs your own Angel One SmartAPI app (free) or Kite Connect subscription, plus a daily sign-in. Live orders go through Angel One (NSE/BSE cash, with risk limits, confirmation, kill switch and audit log) and are off until the server is set up as described in "Going live". Kite order placement exists but has none of those controls; keep `KITE_ENABLE_LIVE_ORDERS=false`.
+- Live risk checks use Angel One's position book for today's P&L. If a position has no price, new positions are blocked until it does.
+- The order rate limit (5/s, 100/min per client) is in memory per server instance; on multi-instance hosts add a shared store.
 - Angel One quotes refresh by REST polling (5 s); its WebSocket 2.0 stream is not wired in yet.
 - Strategies, settings and the paper book persist in the browser (localStorage); there is no server database yet.
 - The Gemini explanation is optional and only appears when `GEMINI_API_KEY` is set.
 - The app uses server API routes, so it needs a Node host (Vercel, Render, a VM); GitHub Pages can only serve static files and cannot run it.
 
+## Going live (Angel One)
+
+Live trading is built and fails closed: until every step below is done, `/app/live` shows the next step and every order route answers `403 live_disabled`.
+
+1. **Angel One SmartAPI app.** At [smartapi.angelbroking.com](https://smartapi.angelbroking.com/) create an app for your client ID and enable TOTP on the account. Copy the API key into `ANGEL_API_KEY`.
+2. **Static IP (SEBI).** Under SEBI's retail algo framework, Angel One validates the source IP of place, modify and cancel requests against the static IP registered on your SmartAPI app ("the API request will be processed successfully only if the source IP matches", SmartAPI Orders docs). Serverless hosts change IPs: run on a VM or host with a fixed egress IP (or a static-IP proxy), register that IP on the app, and set `ANGEL_STATIC_IP` to it. Confirm the current SEBI and Angel One requirements (order-rate thresholds, algo registration) before trading.
+3. **Database.** Create a free Postgres on [Neon](https://neon.tech) (or any Postgres). Set `DATABASE_URL` to its connection string with `?sslmode=require`, then run `DATABASE_URL=… pnpm db:migrate` once. This creates `live_orders_audit` and `live_state` (kill switch, released by default).
+4. **Server env** (never in the browser; see `.env.example`):
+   - `ANGEL_API_KEY`, `SESSION_SECRET` (32+ random characters), `DATABASE_URL`
+   - `ANGEL_ENABLE_LIVE_ORDERS=true`
+   - `LIVE_ALLOWED_CLIENT_CODES=<your client code>` (recommended)
+   - optional limits: `LIVE_MAX_ORDER_VALUE_INR` (25000), `LIVE_MAX_POSITION_VALUE_INR` (100000), `LIVE_MAX_DAILY_LOSS_INR` (5000), `LIVE_MAX_ORDERS_PER_DAY` (50), `LIVE_MAX_QUANTITY` (10000), `LIVE_MAX_PRICE_DEVIATION` (0.2), `LIVE_ALLOWED_EXCHANGES` (NSE,BSE), `LIVE_ALLOWED_PRODUCTS` (DELIVERY,INTRADAY)
+5. **Deploy, log in, test small.** Redeploy, sign in to Angel One in Settings (client ID, MPIN, TOTP), open `/app/live`, and place a one-share limit order far from the market. Check it in the order book, the Angel One app and the audit log in `/app/risk`, then cancel it. Engage and release the kill switch once.
+
+How a live order flows: the ticket calls `POST /api/broker/angel/orders/preview`, which resolves the instrument from Angel's master, reads positions and the last price, runs the risk checks (`src/lib/live/risk.ts`), writes an audit row and returns a 60-second HMAC token bound to the exact order fields and client. The confirmation modal shows symbol, side, quantity, type, price, estimated value and account; **Place live order** sends the order with that token to `POST /api/broker/angel/orders`, which verifies the token, re-checks the kill switch and limits, claims the token once in the audit log (if that write fails, nothing is sent) and only then calls SmartAPI `placeOrder`. The session JWT stays in the sealed httpOnly cookie; it never reaches the browser.
+
 ## Disclaimer
 
-TradingWave is software, not investment advice. Trading carries risk of loss. Live order placement is your responsibility and is disabled by default.
+TradingWave is software, not investment advice. Trading carries risk of loss. Live order placement is your responsibility and is disabled by default. Past or hypothetical (backtest and paper) results do not guarantee future returns.
