@@ -70,7 +70,7 @@ export function DropdownMenu({
           }
         }}
         className={cn(
-          "inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-surface-2 px-2.5 text-[13px] text-fg-secondary hover:text-fg",
+          "inline-flex h-9 items-center gap-1.5 rounded-sm px-2 hover:bg-surface-2 text-[13px] text-fg-secondary hover:text-fg",
           triggerClassName,
         )}
       >

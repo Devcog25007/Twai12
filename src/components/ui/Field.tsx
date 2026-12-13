@@ -4,7 +4,7 @@ import { cn } from "./cn";
 import { Icon } from "./Icon";
 
 const control =
-  "h-10 w-full rounded-md border border-line-strong bg-surface-2 px-3 text-sm text-fg placeholder:text-fg-muted " +
+  "h-10 w-full rounded-sm border border-line-strong bg-surface-1 px-3 text-sm text-fg placeholder:text-fg-muted " +
   "transition-colors duration-fast hover:border-fg-muted focus:border-focus focus:outline-none focus-visible:outline-2 " +
   "disabled:cursor-not-allowed disabled:opacity-60 aria-[invalid=true]:border-loss";
 

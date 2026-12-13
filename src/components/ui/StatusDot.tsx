@@ -22,7 +22,7 @@ export const STATE_LABEL: Record<DotState, string> = {
   processing: "Processing", connecting: "Connecting", "pre-open": "Pre-open",
   degraded: "Degraded", "post-close": "Post-close", warning: "Warning",
   error: "Error", disconnected: "Disconnected",
-  idle: "Idle", closed: "Closed", holiday: "Holiday", weekend: "Closed",
+  idle: "Waiting", closed: "Closed", holiday: "Holiday", weekend: "Closed",
   not_configured: "Not configured",
 };
 
@@ -52,9 +52,6 @@ export function StatusDot({
   return (
     <span className={cn("inline-flex items-center gap-1.5", className)}>
       <span className="relative inline-flex h-2 w-2 shrink-0" aria-hidden>
-        {(state === "connected" || state === "open") && (
-          <span className={cn("absolute inset-0 rounded-full opacity-40 blur-[3px]", COLOR[state])} />
-        )}
         <span className={cn("relative inline-block h-2 w-2 rounded-full", COLOR[state], live && "animate-pulse-dot")} />
       </span>
       {showLabel ? (

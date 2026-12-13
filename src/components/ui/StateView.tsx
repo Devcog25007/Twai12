@@ -51,7 +51,7 @@ export function StateView({
       )}
       data-state={state}
     >
-      <span className={cn("flex items-center justify-center rounded-full border border-line-strong bg-surface-2", compact ? "h-10 w-10" : "h-14 w-14", m.tone)}>
+      <span className={cn("flex items-center justify-center rounded-sm border border-line", compact ? "h-10 w-10" : "h-14 w-14", m.tone)}>
         <Icon name={m.icon} size={compact ? 18 : 24} />
       </span>
       <div className="max-w-md">

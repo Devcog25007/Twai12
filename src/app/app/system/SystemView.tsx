@@ -7,6 +7,7 @@ import { pingBinance } from "@/lib/data/binance";
 import { getBinanceFeed } from "@/lib/data/binance-feed";
 import { formatAge, formatDateTime, formatDuration } from "@/lib/format";
 import { useAgents } from "@/lib/hooks/useAgents";
+import { MONITOR_NOTE } from "@/components/marketing/site";
 import { useMounted, useNow } from "@/lib/hooks/useNow";
 import { useBroker } from "@/lib/store/broker";
 import { useHealth, type ConnectionHealth } from "@/lib/store/health";
@@ -98,7 +99,7 @@ export function SystemView() {
           );
         })}
       </ul>
-      <Panel title="Agent health" eyebrow="Derived from the connections above" padded={false}>
+      <Panel title="Monitor health" eyebrow="Derived from the connections above" padded={false} footer={MONITOR_NOTE}>
         <ul className="divide-y divide-line">
           {agents?.agents.map((a) => (
             <li key={a.id} className="flex items-center gap-3 px-4 py-2.5">
