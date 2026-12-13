@@ -1,7 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const ROUTES = ["/", "/markets", "/paper", "/portfolio", "/strategies", "/backtest", "/research", "/risk", "/system", "/settings"];
+const PUBLIC = ["/", "/platform", "/agents", "/markets", "/risk-security", "/about", "/faq", "/legal"];
+const APP = ["/app", "/app/markets", "/app/paper", "/app/portfolio", "/app/strategies", "/app/backtest", "/app/research", "/app/risk", "/app/system", "/app/settings"];
+const ROUTES = [...PUBLIC, ...APP];
 const THEMES = ["dark", "light"] as const;
 
 for (const theme of THEMES) {
@@ -41,6 +43,16 @@ test("theme toggle switches and persists", async ({ page }) => {
   await expect(html).toHaveAttribute("data-theme", "light");
   await page.reload();
   await expect(html).toHaveAttribute("data-theme", "light");
+});
+
+test("old app paths redirect permanently to /app", async ({ request }) => {
+  for (const [from, to] of [["/paper", "/app/paper"], ["/settings", "/app/settings"], ["/markets/crypto-BTCUSDT", "/app/markets/crypto-BTCUSDT"]] as const) {
+    const res = await request.get(from, { maxRedirects: 0 });
+    expect(res.status(), from).toBe(308);
+    expect(new URL(res.headers()["location"] ?? "", "http://x").pathname, from).toBe(to);
+  }
+  const pub = await request.get("/markets", { maxRedirects: 0 });
+  expect(pub.status(), "public /markets stays a page").toBe(200);
 });
 
 test("status API reports configuration without exposing secrets", async ({ request }) => {

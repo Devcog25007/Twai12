@@ -148,7 +148,7 @@ export function BacktestView() {
       <div className="mx-auto max-w-[900px]">
         <h1 className="mb-4 text-2xl font-semibold">Backtest</h1>
         <Panel>
-          <StateView state="empty" title="No saved strategies" description="Backtests run a saved strategy on real historical candles from Binance or your India broker." action={<Link href="/strategies"><Button variant="primary" icon="plus">Create a strategy</Button></Link>} />
+          <StateView state="empty" title="No saved strategies" description="Backtests run a saved strategy on real historical candles from Binance or your India broker." action={<Link href="/app/strategies"><Button variant="primary" icon="plus">Create a strategy</Button></Link>} />
         </Panel>
       </div>
     );

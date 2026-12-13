@@ -3,10 +3,6 @@ import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { ToastProvider } from "@/components/ui/Toast";
 import { DataRuntime } from "@/components/shell/DataRuntime";
-import { LegalFooter } from "@/components/shell/LegalFooter";
-import { MobileNav } from "@/components/shell/MobileNav";
-import { Sidebar } from "@/components/shell/Sidebar";
-import { Topbar } from "@/components/shell/Topbar";
 import "./globals.css";
 
 const serif = Newsreader({ subsets: ["latin"], variable: "--font-serif", display: "swap", style: ["normal", "italic"], weight: ["400", "500"] });
@@ -14,9 +10,9 @@ const ui = Geist({ subsets: ["latin"], variable: "--font-ui", display: "swap" })
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "TradingWave AI — Command Centre", template: "%s · TradingWave AI" },
+  title: { default: "TradingWave AI — Calm, precise algo trading", template: "%s · TradingWave AI" },
   description:
-    "Multi-asset research, backtesting and paper trading on real market data. Live execution through your own broker.",
+    "Research, backtest and paper-trade strategies on real market data for Indian and crypto markets. Live through your own broker.",
   applicationName: "TradingWave AI",
 };
 
@@ -39,19 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <ToastProvider>
             <DataRuntime />
-            <div id="app-root" className="relative flex min-h-dvh">
-              <Sidebar />
-              <div className="flex min-w-0 flex-1 flex-col">
-                <Topbar />
-                <main id="main" tabIndex={-1} className="flex-1 px-3 pb-6 pt-4 outline-none sm:px-5 lg:px-6">
-                  {children}
-                </main>
-                <div className="pb-bottomnav md:pb-0">
-                  <LegalFooter />
-                </div>
-              </div>
-              <MobileNav />
-            </div>
+            {children}
           </ToastProvider>
         </ThemeProvider>
       </body>

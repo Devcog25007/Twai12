@@ -123,7 +123,7 @@ export function IndiaSymbol({ venue, symbol }: { venue: "nse" | "bse" | "mcx"; s
     <div className="mx-auto flex max-w-[1600px] flex-col gap-4">
       <div>
         <nav aria-label="Breadcrumb" className="text-[12px] text-fg-muted">
-          <Link href={`/markets?tab=${tab}`} className="hover:text-fg">Markets</Link> / {venue.toUpperCase()}
+          <Link href={`/app/markets?tab=${tab}`} className="hover:text-fg">Markets</Link> / {venue.toUpperCase()}
         </nav>
         <h1 className="num mt-1 text-2xl font-semibold">
           {symbol} <span className="text-fg-muted">· {venue.toUpperCase()}</span>

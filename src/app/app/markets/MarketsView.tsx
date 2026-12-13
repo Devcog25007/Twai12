@@ -29,7 +29,7 @@ export function MarketsView() {
   const router = useRouter();
   const raw = params.get("tab");
   const tab: TabId = TABS.some((t) => t.id === raw) ? (raw as TabId) : "crypto";
-  const setTab = (id: string) => router.replace(`/markets?tab=${id}`, { scroll: false });
+  const setTab = (id: string) => router.replace(`/app/markets?tab=${id}`, { scroll: false });
 
   return (
     <div className="mx-auto flex max-w-[1600px] flex-col gap-4">

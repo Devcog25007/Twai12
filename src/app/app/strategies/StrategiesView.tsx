@@ -118,7 +118,7 @@ export function StrategiesView() {
                   <p className="line-clamp-2 text-[12px] text-fg-secondary">Entry: {s.entry.map(conditionLabel).join(" AND ")}</p>
                   <div className="flex flex-wrap gap-2">
                     <Button size="sm" onClick={() => setDraft(structuredClone(s))}>Edit</Button>
-                    <Link href={`/backtest?id=${s.id}`}><Button size="sm" icon="play">Backtest</Button></Link>
+                    <Link href={`/app/backtest?id=${s.id}`}><Button size="sm" icon="play">Backtest</Button></Link>
                     <Button size="sm" variant="ghost" icon="trash" onClick={() => setConfirmDelete(s)}>Delete</Button>
                   </div>
                 </li>
@@ -176,7 +176,7 @@ export function StrategiesView() {
                 <Button type="submit" variant="primary" icon="check" disabled={errors.length > 0}>Save strategy</Button>
                 <Button onClick={() => setDraft(null)}>Close</Button>
                 {mounted && strategies.some((s) => s.id === draft.id) ? (
-                  <Link href={`/backtest?id=${draft.id}`}><Button icon="play">Backtest saved version</Button></Link>
+                  <Link href={`/app/backtest?id=${draft.id}`}><Button icon="play">Backtest saved version</Button></Link>
                 ) : null}
               </div>
             </form>

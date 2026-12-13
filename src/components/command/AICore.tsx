@@ -86,9 +86,9 @@ export function AICore() {
       <div className="relative border-t border-line bg-surface-2/60 px-4 py-3 sm:px-6">
         <p className="eyebrow mb-2">Unified Trading Engine</p>
         <ol className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-          <EngineMode n={1} name="Research" detail="Backtests & quant tools on real candles" href="/research" badge={<Badge tone="neutral">Available</Badge>} />
-          <EngineMode n={2} name="Paper Trading" detail="Simulated fills at live Binance prices" href="/paper" badge={<Badge tone="neutral">Available</Badge>} />
-          <EngineMode n={3} name="Live Execution" detail={`Your broker account (${kite?.provider ? PROVIDER_LABEL[kite.provider] : "Angel One or Kite"})`} href="/settings" badge={<Badge tone={live.tone}>{live.label}</Badge>} />
+          <EngineMode n={1} name="Research" detail="Backtests & quant tools on real candles" href="/app/research" badge={<Badge tone="neutral">Available</Badge>} />
+          <EngineMode n={2} name="Paper Trading" detail="Simulated fills at live Binance prices" href="/app/paper" badge={<Badge tone="neutral">Available</Badge>} />
+          <EngineMode n={3} name="Live Execution" detail={`Your broker account (${kite?.provider ? PROVIDER_LABEL[kite.provider] : "Angel One or Kite"})`} href="/app/settings" badge={<Badge tone={live.tone}>{live.label}</Badge>} />
         </ol>
       </div>
     </section>

@@ -18,6 +18,17 @@ const SIZE: Record<Size, string> = {
   lg: "h-12 px-5 text-[15px] gap-2",
 };
 
+/** Button look for a real link (avoid wrapping <button> in <a>, which nests interactive elements). */
+export function buttonClass(variant: Variant = "secondary", size: Size = "md", className?: string): string {
+  return cn(
+    "inline-flex select-none items-center justify-center whitespace-nowrap rounded-md font-medium",
+    "transition-colors duration-fast ease-standard",
+    VARIANT[variant],
+    SIZE[size],
+    className,
+  );
+}
+
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
   size?: Size;

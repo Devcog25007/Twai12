@@ -18,7 +18,7 @@ export function ForexBoard() {
       header: "Pair",
       sortValue: (r) => r.pair,
       cell: (r) => (
-        <Link href={`/markets/fx-${r.pair}`} className="num font-semibold text-fg hover:text-accent-text">
+        <Link href={`/app/markets/fx-${r.pair}`} className="num font-semibold text-fg hover:text-accent-text">
           {r.base}/{r.quote}
         </Link>
       ),
@@ -63,7 +63,7 @@ export function ForexBoard() {
             const t = tickers[s];
             return (
               <li key={s} className="flex items-center justify-between gap-3 px-3 py-2.5">
-                <Link href={`/markets/crypto-${s}`} className="num text-[13px] font-semibold hover:text-accent-text">
+                <Link href={`/app/markets/crypto-${s}`} className="num text-[13px] font-semibold hover:text-accent-text">
                   {s.replace("USDT", "")}/USDT
                 </Link>
                 <span className="flex items-center gap-3">

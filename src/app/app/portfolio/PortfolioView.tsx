@@ -102,7 +102,7 @@ export function PortfolioView() {
           <h1 className="text-2xl font-semibold">Portfolio</h1>
           <p className="text-sm text-fg-secondary">Paper book marked to live prices, plus your broker holdings when connected.</p>
         </div>
-        <Link href="/paper"><Button icon="ticket">Open paper trading</Button></Link>
+        <Link href="/app/paper"><Button icon="ticket">Open paper trading</Button></Link>
       </div>
       <AccountSummary />
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">

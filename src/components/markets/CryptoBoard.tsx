@@ -57,7 +57,7 @@ export function CryptoBoard({ symbols = CRYPTO_UNIVERSE as readonly string[] }: 
       header: "Pair",
       sortValue: (r) => r.symbol,
       cell: (r) => (
-        <Link href={`/markets/crypto-${r.symbol}`} className="num font-semibold text-fg hover:text-accent-text">
+        <Link href={`/app/markets/crypto-${r.symbol}`} className="num font-semibold text-fg hover:text-accent-text">
           {r.symbol.replace(/USDT$/, "")}
           <span className="text-fg-muted">/USDT</span>
         </Link>

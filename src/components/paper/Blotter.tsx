@@ -22,7 +22,7 @@ export function PositionsTable() {
     return lp && now && now - lp.ts <= STALE_PRICE_MS * 4 ? lp.price : null;
   };
   const cols: Column<Position>[] = [
-    { key: "s", header: "Symbol", sortValue: (p) => p.symbol, cell: (p) => <Link href={`/markets/crypto-${p.symbol}`} className="num font-semibold hover:text-accent-text">{p.symbol}</Link> },
+    { key: "s", header: "Symbol", sortValue: (p) => p.symbol, cell: (p) => <Link href={`/app/markets/crypto-${p.symbol}`} className="num font-semibold hover:text-accent-text">{p.symbol}</Link> },
     { key: "q", header: "Qty", align: "right", cell: (p) => <span className="num">{formatPrice(p.qty, meta[p.symbol]?.qtyDecimals ?? 5)}</span> },
     { key: "a", header: "Avg", align: "right", hideBelow: "sm", cell: (p) => <span className="num">{formatPrice(p.avgPrice, meta[p.symbol]?.priceDecimals ?? 2)}</span> },
     { key: "m", header: "Mark", align: "right", cell: (p) => { const m = mark(p); return m === null ? <Badge tone="warn">no live price</Badge> : <PriceCell value={m} decimals={meta[p.symbol]?.priceDecimals ?? 2} reference={p.avgPrice} />; } },

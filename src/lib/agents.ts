@@ -49,14 +49,14 @@ export interface AgentInputs {
 }
 
 export const AGENT_META: Record<AgentId, { name: string; role: string; href: string }> = {
-  market: { name: "Market Data AI", role: "Live global feeds", href: "/markets" },
-  strategy: { name: "Strategy AI", role: "Strategy creation", href: "/strategies" },
-  backtest: { name: "Backtesting AI", role: "Historical simulation", href: "/backtest" },
-  execution: { name: "Execution AI", role: "Broker connectivity", href: "/settings" },
-  risk: { name: "Risk AI", role: "Risk surveillance", href: "/risk" },
-  research: { name: "Research AI", role: "Quant research", href: "/research" },
-  portfolio: { name: "Portfolio AI", role: "Portfolio intelligence", href: "/portfolio" },
-  system: { name: "System AI", role: "Uptime & recovery", href: "/system" },
+  market: { name: "Market Data AI", role: "Live global feeds", href: "/app/markets" },
+  strategy: { name: "Strategy AI", role: "Strategy creation", href: "/app/strategies" },
+  backtest: { name: "Backtesting AI", role: "Historical simulation", href: "/app/backtest" },
+  execution: { name: "Execution AI", role: "Broker connectivity", href: "/app/settings" },
+  risk: { name: "Risk AI", role: "Risk surveillance", href: "/app/risk" },
+  research: { name: "Research AI", role: "Quant research", href: "/app/research" },
+  portfolio: { name: "Portfolio AI", role: "Portfolio intelligence", href: "/app/portfolio" },
+  system: { name: "System AI", role: "Uptime & recovery", href: "/app/system" },
 };
 
 export const FEED_STALE_MS = 10_000;

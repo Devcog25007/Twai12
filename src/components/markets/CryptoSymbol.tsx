@@ -76,7 +76,7 @@ export function CryptoSymbol({ symbol }: { symbol: string }) {
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
           <nav aria-label="Breadcrumb" className="text-[12px] text-fg-muted">
-            <Link href="/markets?tab=crypto" className="hover:text-fg">Markets</Link> / Crypto
+            <Link href="/app/markets?tab=crypto" className="hover:text-fg">Markets</Link> / Crypto
           </nav>
           <div className="mt-1 flex flex-wrap items-center gap-3">
             <h1 className="num text-2xl font-semibold">
@@ -140,8 +140,8 @@ export function CryptoSymbol({ symbol }: { symbol: string }) {
         </Panel>
       </div>
       <div className="flex flex-wrap gap-2">
-        <Link href={`/paper?symbol=${symbol}`}><Button variant="primary" icon="ticket">Paper trade {base}</Button></Link>
-        <Link href={`/research?symbol=${symbol}`}><Button icon="flask">Research {base}</Button></Link>
+        <Link href={`/app/paper?symbol=${symbol}`}><Button variant="primary" icon="ticket">Paper trade {base}</Button></Link>
+        <Link href={`/app/research?symbol=${symbol}`}><Button icon="flask">Research {base}</Button></Link>
       </div>
     </div>
   );
