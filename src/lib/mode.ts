@@ -14,3 +14,19 @@ export function resolveMode(opts: { liveEnabled: boolean; pathname: string; pape
   if (opts.paperExposure || PAPER_ROUTES.some((r) => opts.pathname === r || opts.pathname.startsWith(r + "/"))) return "paper";
   return "research";
 }
+
+interface LinkStatus {
+  connected: boolean;
+  liveOrdersEnabled: boolean;
+}
+
+/**
+ * Which broker the LIVE badge names: Angel One first (its live path has the audit log,
+ * kill switch and risk limits), then Kite. Null unless a session is active AND the
+ * server has live orders switched on for that broker.
+ */
+export function liveBroker(status: { angel?: LinkStatus; kite?: LinkStatus } | null | undefined): "angel" | "kite" | null {
+  if (status?.angel?.connected && status.angel.liveOrdersEnabled) return "angel";
+  if (status?.kite?.connected && status.kite.liveOrdersEnabled) return "kite";
+  return null;
+}
